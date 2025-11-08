@@ -1,0 +1,45 @@
+'''
+非固定读取
+'''
+
+025-11-07 19:22:46,603 - INFO - Leaf unique per tree: min=11, max=83
+2025-11-07 19:22:46,696 - INFO - Binned leaf categories per tree: min=11, max=60
+2025-11-07 19:22:46,752 - INFO - Leaf OHE shapes: train=(1844, 5339), test=(350, 5339), nnz_train=368800
+2025-11-07 19:22:46,759 - INFO - LR feature shapes: train=(1844, 5383), test=(350, 5383); nnz_train=449936
+2025-11-07 19:22:48,939 - INFO - LogReg CV ROC AUC: mean=1.000000, std=0.000000
+2025-11-07 19:22:48,939 - INFO - LogReg CV Accuracy: mean=1.000000, std=0.000000
+2025-11-07 19:22:48,987 - INFO - 
+=== Logistic Regression 分类报告 ===
+2025-11-07 19:22  precision    recall  f1-score   support
+
+           0       0.91      0.97      0.94       297
+           1       0.74      0.43      0.55        53
+
+    accuracy                           0.89       350
+   macro avg       0.82      0.70      0.74       350
+weighted avg       0.88      0.89      0.88       350
+
+2025-11-07 19:22:48,993 - INFO - Logistic Regression 混淆矩阵：
+ [[289   8]
+ [ 30  23]]
+2025-11-07 19:22:48,998 - INFO - Logistic Regression ROC AUC: 0.870847
+2025-11-07 19:22:48,999 - INFO - Logistic Regression Accuracy: 0.891429
+2025-11-07 19:22:49,007 - INFO - Proba correlation (LR vs XGB): 0.973696
+2025-11-07 19:22:49,018 - INFO - 
+=== 分类报告 ===
+2025-11-07 19:20   precision    recall  f1-score   support
+
+           0       0.90      0.97      0.93       297
+           1       0.70      0.40      0.51        53
+
+    accuracy                           0.88       350
+   macro avg       0.80      0.68      0.72       350
+weighted avg       0.87      0.88      0.87       350
+--------------------------------------------------------------------------------------------
+2025-11-07 19:22:49,026 - INFO - 混淆矩阵：
+ [[288   9]
+ [ 32  21]]
+2025-11-07 19:22:49,038 - INFO - XGBoost ROC AUC Score: 0.862525
+2025-11-07 19:22:49,039 - INFO - XGBoost Accuracy Score: 0.882857
+2025-11-07 19:22:49,039 - INFO - Same predictions (XGB vs LR)? False
+2025-11-07 19:22:49,039 - INFO - Different rows: 7/350
