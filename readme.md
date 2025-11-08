@@ -2,6 +2,20 @@
 
 # introduction
 
+### 📊 Problem Statement:
+
+
+\1. The **high rate of employee attrition** can have significant implications for organizations, **leading to increased recruitment and training costs, reduced productivity, and decreased employee morale.**
+\2. It is **crucial for companies** to understand the **underlying factors contributing to attrition and take proactive measures** to address them.
+
+### 📊 Project Objective:
+
+
+
+\1. The **objective** of this project is to perform an **Exploratory Data Analysis (EDA)** on the **IBM HR Analytics Employee Attrition & Performance** dataset using Python.
+\2. The **goal is to gain insights** into the **factors influencing employee attrition and performance** within the organization.
+\3. By examining various features and **conducting statistical analysis**, we aim to identify patterns, trends, and potential areas for **improvement** that can help the company better understand and **manage employee attrition and performance.**
+
 ----
 
 # **Structure**
@@ -42,9 +56,9 @@ enhanced_feature_engineering.py 增强特征全面分析
 
 注:
 
-1.效果不佳,最终模型<font color='crimson'>未使用构建的交互语义特征</font>
-
-2.整体思路:构建强特征->三个不同参数组合xgb上验证->集成模型构建,评估加与不加特征
+> 1.效果不佳,最终模型<font color='crimson'>未使用构建的交互语义特征</font>
+>
+> 2.整体思路:构建强特征->三个不同参数组合xgb上验证->集成模型构建,评估加与不加特征
 
 ## 03_Exp1_feature_eng
 
@@ -57,17 +71,18 @@ official.py 案例中的模型,为本项目的基线
 * 可能的改进方向
 
   - 如果你的主模型是树类（如XGBoost），风格：
-    - 保留稀疏独热、缺失值填充、 scale_pos_weight 。
-    - SelectKBest(chi2) 可用也可省略；树模型能在原始高维上工作良好。
-    - 建议取消 TruncatedSVD （对树模型通常不必要且可能损失可分信息）。
-    - 调参用 roc_auc ，最终训练用验证集早停并优化分类阈值。
-
-  - 如果你的主模型是线性类（LogisticRegression、线性SVM）：
-    - 保持标准化与 log1p 缓解偏态。
-    - 用 RFECV 或 SelectFromModel 做特征选择。
-    - 不要对独热特征做标准化（或用 ColumnTransformer 仅缩放原始数值列）。
-    - 不平衡建议用 class_weight='balanced' 或使用 SMOTENC （而不是普通 SMOTE ，它能正确处理分类特征）。
-    - 评分用 roc_auc 或 f1 比 accuracy 更稳。
+    
+    > - - 保留稀疏独热、缺失值填充、 scale_pos_weight 。
+    >   - SelectKBest(chi2) 可用也可省略；树模型能在原始高维上工作良好。
+    >   - 建议取消 TruncatedSVD （对树模型通常不必要且可能损失可分信息）。
+    >   - 调参用 roc_auc ，最终训练用验证集早停并优化分类阈值。
+    >
+    > - 如果你的主模型是线性类（LogisticRegression、线性SVM）：
+    >   - 保持标准化与 log1p 缓解偏态。
+    >   - 用 RFECV 或 SelectFromModel 做特征选择。
+    >   - 不要对独热特征做标准化（或用 ColumnTransformer 仅缩放原始数值列）。
+    >   - 不平衡建议用 class_weight='balanced' 或使用 SMOTENC （而不是普通 SMOTE ，它能正确处理分类特征）。
+    >   - 评分用 roc_auc 或 f1 比 accuracy 更稳。
 
 * 原因分析
 
@@ -124,6 +139,10 @@ f1_roc.py,f1_acc.py分别探究了scoring的区别(此处加强了正则化,数�
 01_best_performence.py
 
 02_分箱.py 基线xgboost+lr
+
+----
+
+
 
 # Acknowledgement
 
@@ -192,7 +211,7 @@ f1_roc.py,f1_acc.py分别探究了scoring的区别(此处加强了正则化,数�
 
 
 
-## best_perfermence争议点
+## best_perfermence
 
 ### 交叉验证
 
@@ -213,7 +232,11 @@ f1_roc.py,f1_acc.py分别探究了scoring的区别(此处加强了正则化,数�
 
 ==不建议在平常的训练中使用==:手动验证前n个最优选
 
+先用 `RandomizedSearchCV` 缩小范围，再用 `GridSearchCV` 精细调优,在所有best_estimator中对测试机评分(model.score)
 
+> - **计算成本**：这种方法需要训练更多模型，计算成本较高
+> - **<font color='crimson'>数据泄露风险</font>**：严格来说这是在测试集上"调参"，<font color='crimson'>但在固定测试集的研究中是可接受的</font>
+> - **结果稳定性**：建议多次运行以确保结果的稳定性
 
 ## xgboost+lr
 
